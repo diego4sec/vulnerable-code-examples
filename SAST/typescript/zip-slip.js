@@ -15,13 +15,24 @@
 
 const AdmZip = require("adm-zip");
 const upload = require('multer');
+const path = require('path');
 
 app.get('/example', upload.single('file'), (req, res) => {
+    const baseDir = path.resolve('./uploads');
     const zip = new AdmZip(req.file.buffer);
     const zipEntries = zip.getEntries();
 
+    if (!fs.existsSync(baseDir)) {
+        fs.mkdirSync(baseDir, { recursive: true });
+    }
+
     zipEntries.forEach(function (zipEntry) {
-        var writer = fs.createWriteStream(zipEntry.entryName); // Noncompliant
+        const resolvedPath = path.resolve(baseDir, zipEntry.entryName);
+        if (!resolvedPath.startsWith(baseDir + path.sep) && resolvedPath !== baseDir) {
+            console.error('Path traversal detected:', zipEntry.entryName);
+            return; // Skip this entry
+        }
+        var writer = fs.createWriteStream(resolvedPath); // Noncompliant
         writer.write(zipEntry.getData().toString("utf8"));
     });
 });
