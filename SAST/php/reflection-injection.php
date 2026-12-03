@@ -10,7 +10,19 @@
 
 $input = $_GET["input"];
 
-call_user_func($input, "abc"); # Noncompliant
+$allowed_functions = [
+    'option1' => 'strtoupper',
+    'option2' => 'strtolower',
+    'option3' => 'trim'
+];
+
+if (!isset($allowed_functions[$input])) {
+    // Handle invalid input: log, return error, or use a default
+    die("Invalid function selection");
+}
+$safe_callable = $allowed_functions[$input];
+
+call_user_func($safe_callable, "abc"); # Noncompliant
 $input(); # Noncompliant
 $o = new $input(); # Noncompliant
 
