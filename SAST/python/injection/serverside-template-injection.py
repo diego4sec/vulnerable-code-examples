@@ -4,5 +4,5 @@ from flask import request, render_template_string
 @app.route('/hello')
 def hello():
     username = request.args.get('username')
-    template = f"<p>Hello {username}</p>" # User input is used directly in the string to be rendered
-    return render_template_string(template) # Noncompliant
+    template = "<p>Hello {{username}}</p>" # User input is used directly in the string to be rendered
+    return render_template_string(template, username=username) # Noncompliant
