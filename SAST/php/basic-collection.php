@@ -11,7 +11,7 @@ mysql_query("SELECT user FROM users WHERE id = " . $id);
 
 // Command Injection
 $cmd = $_COOKIE['cmd'];
-exec("cat /var/log/apache2/access.log | grep " . $cmd);
+exec("cat /var/log/apache2/access.log | grep " . escapeshellarg($cmd));
 
 // Deprecated Function
 $words = split(":", "split:this");
