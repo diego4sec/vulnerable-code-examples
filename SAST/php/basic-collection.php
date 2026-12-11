@@ -3,7 +3,7 @@
 
 // Cross-Site Scripting (XSS)
 $name = $_GET['name'];
-echo('Hello ' . $name);
+echo('Hello ' . htmlspecialchars($name, ENT_QUOTES, 'UTF-8'));
 
 // SQL Injection
 $id = $_POST['id'];
