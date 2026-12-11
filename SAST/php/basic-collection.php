@@ -7,7 +7,9 @@ echo('Hello ' . $name);
 
 // SQL Injection
 $id = $_POST['id'];
-mysql_query("SELECT user FROM users WHERE id = " . $id);
+$stmt = $conn->prepare("SELECT user FROM users WHERE id = ?");
+$stmt->bind_param("i", $id);
+$stmt->execute();
 
 // Command Injection
 $cmd = $_COOKIE['cmd'];
